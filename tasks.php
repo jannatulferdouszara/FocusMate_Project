@@ -51,9 +51,7 @@ $mine = array_values(array_filter(
                 <i class="bi bi-list-check"></i>
             </a>
 
-            <a href="add_task.php">
-    <i class="bi bi-plus-square"></i>
-</a>
+            <a href="add_task.php"><i class="bi bi-plus-square"></i></a>
 
  <a title="Timer" href="dashboard.php#pomodoro">
     <i class="bi bi-clock"></i>
@@ -131,9 +129,7 @@ $mine = array_values(array_filter(
                                     <?=e($t['description'])?>
                                 </small>
 
-                                <p class="task-status small mt-2 mb-0">
-                                    Status: <?=e($t['status'])?>
-                                </p>
+                                <p class="task-status small mt-2 mb-0">Status: <?=e(($t['status']??'Pending')==='Pending'?'Not Started':$t['status'])?> · Progress: <?=count(array_filter(($t['checklist']??[]),fn($x)=>!empty($x['done'])))?>/<?=count($t['checklist']??[])?> steps</p><a class="small" href="task_progress.php?id=<?=e($t['id'])?>">Checklist & time tracking</a>
 
                             </div>
 

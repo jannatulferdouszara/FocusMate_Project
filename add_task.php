@@ -31,10 +31,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'description' => $desc,
             'deadline' => $deadline,
             'priority' => $priority,
-            'status' => 'Pending'
+            'status' => 'Not Started',
+            'checklist' => [],
+            'time_spent' => 0,
+            'timer_started_at' => null,
+            'created_at' => date('Y-m-d H:i:s'),
+            'completed_at' => null
         ];
 
         write_json(TASKS_FILE, $tasks);
+        log_task_event($tasks[count($tasks)-1]['id'], $_SESSION['user_id'], 'task_created', $title);
 
         header('Location: tasks.php');
         exit;

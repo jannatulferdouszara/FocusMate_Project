@@ -27,6 +27,12 @@ $today = date('Y-m-d');
 $todayTasks = array_values(array_filter($mine, fn($t) => $t['deadline'] === $today));
 
 $progress = $total ? round($completed / $total * 100) : 0;
+$weekLabels = []; $weekCounts = [];
+for ($i=6; $i>=0; $i--) { $day=date('Y-m-d', strtotime('-'.$i.' days')); $weekLabels[]=date('D',strtotime($day)); $weekCounts[]=count(array_filter($mine, fn($t)=>!empty($t['completed_at']) && substr($t['completed_at'],0,10)===$day)); }
+$studySeconds=array_sum(array_map(fn($t)=>(int)($t['time_spent']??0),$mine));
+$totalSteps=array_sum(array_map(fn($t)=>count($t['checklist']??[]),$mine));
+$doneSteps=array_sum(array_map(fn($t)=>count(array_filter($t['checklist']??[],fn($st)=>!empty($st['done']))),$mine));
+$dueSoon=array_values(array_filter($mine,fn($t)=>!empty($t['deadline']) && $t['deadline']>=date('Y-m-d') && $t['deadline']<=date('Y-m-d',strtotime('+1 day')) && ($t['status']??'')!=='Completed'));
 ?>
 
 <!doctype html>
@@ -117,6 +123,22 @@ $progress = $total ? round($completed / $total * 100) : 0;
 
             <?php endif; ?>
 
+            <div class="mb-3 d-flex flex-wrap gap-2">
+                <a class="btn btn-soft btn-sm" href="notes.php">My Notes</a>
+                <a class="btn btn-soft btn-sm" href="flashcards.php">Flashcards</a>
+                <a class="btn btn-soft btn-sm" href="planner.php">Study Planner</a>
+                <a class="btn btn-soft btn-sm" href="task_history.php">Task History</a>
+                <a class="btn btn-soft btn-sm" href="assignments.php">Assignments</a>
+                <a class="btn btn-soft btn-sm" href="quizzes.php">Quizzes</a>
+                <a class="btn btn-soft btn-sm" href="materials.php">Materials</a>
+                <a class="btn btn-soft btn-sm" href="exam_planner.php">Exam Planner</a>
+                <a class="btn btn-soft btn-sm" href="goals.php">Daily Goals</a>
+
+                <a class="btn btn-soft btn-sm" href="assign_teacher.php">
+    <i class="bi bi-person-plus"></i> Connect with Teacher
+</a>
+            </div>
+            <?php if($dueSoon): ?><div class="alert alert-warning"><strong>Deadline reminder:</strong> <?php foreach($dueSoon as $d): ?><?=e($d['title'])?> (<?=e($d['deadline'])?>) · <?php endforeach; ?></div><?php endif; ?>
             <div class="dashboard-grid">
 
                 <section class="welcome-card">
@@ -229,17 +251,16 @@ $progress = $total ? round($completed / $total * 100) : 0;
 
                 </section>
 
+                <section class="stat-card"><h6>Study Analytics</h6><div class="summary-row"><span>Study time saved</span><strong><?=floor($studySeconds/3600)?>h <?=floor(($studySeconds%3600)/60)?>m</strong></div><div class="summary-row"><span>Checklist steps</span><strong><?=$doneSteps?> / <?=$totalSteps?></strong></div><a class="small" href="task_history.php">View task history</a></section>
                 <section class="weekly-card">
 
                     <h6>Weekly Productivity</h6>
 
                     <div class="bars">
 
-                        <?php for($i = 0; $i < 7; $i++): ?>
-
-                            <i style="height:<?=30 + ($i * 9) % 55?>%"></i>
-
-                        <?php endfor; ?>
+                        <?php foreach($weekCounts as $i=>$count): $height=$count?min(100,20+$count*18):8; ?>
+                            <i title="<?=e($weekLabels[$i])?>: <?=e($count)?> completed" style="height:<?=$height?>%"></i>
+                        <?php endforeach; ?>
 
                     </div>
 

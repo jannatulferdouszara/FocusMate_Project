@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "user_id": 4,
+        "date": "2026-12-17",
+        "subject": "web",
+        "goal": "complete chapter 1",
+        "done": false
+    },
+    {
+        "id": 2,
+        "user_id": 5,
+        "date": "2026-12-04",
+        "subject": "web",
+        "goal": "html",
+        "done": false
+    },
+    {
+        "id": 3,
+        "user_id": 5,
+        "date": "2026-12-05",
+        "subject": "java",
+        "goal": "basic java",
+        "done": false
+    }
+]

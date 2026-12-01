@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "teacher_id": 4,
+        "title": "website",
+        "description": "have to give html project in 3 days",
+        "deadline": "2026-12-04",
+        "created_at": "2026-12-01 13:08:18"
+    }
+]

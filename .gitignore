@@ -1,0 +1,4 @@
+/config/mail_config.php
+/data/users.json
+/data/*.json
+/uploads/*

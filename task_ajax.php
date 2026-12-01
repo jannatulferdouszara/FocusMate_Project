@@ -50,9 +50,15 @@ if ($action === 'add') {
         'description' => $description,
         'deadline' => $deadline,
         'priority' => $priority,
-        'status' => 'Pending'
+        'status' => 'Not Started',
+        'checklist' => [],
+        'time_spent' => 0,
+        'timer_started_at' => null,
+        'created_at' => date('Y-m-d H:i:s'),
+        'completed_at' => null
     ];
     $tasks[] = $task;
+    log_task_event($task['id'],$userId,'task_created',$title);
     if (!write_json(TASKS_FILE, $tasks)) {
         ajax_response(false, 'Could not save task. Please try again.', null, 500);
     }
@@ -65,7 +71,9 @@ if ($action === 'toggle') {
     $updatedTask = null;
     foreach ($tasks as &$task) {
         if (($task['id'] ?? '') == $id && ($task['user_id'] ?? '') == $userId) {
-            $task['status'] = ($task['status'] ?? 'Pending') === 'Completed' ? 'Pending' : 'Completed';
+            $task['status'] = ($task['status'] ?? 'Not Started') === 'Completed' ? 'In Progress' : 'Completed';
+            $task['completed_at'] = $task['status'] === 'Completed' ? date('Y-m-d H:i:s') : null;
+            log_task_event($task['id'],$userId,'status_changed',$task['status']);
             $updatedTask = $task;
             $found = true;
             break;

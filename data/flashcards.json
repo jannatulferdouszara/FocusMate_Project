@@ -1,0 +1,11 @@
+[
+    {
+        "id": 1,
+        "user_id": 4,
+        "front": "What is HTML?",
+        "back": "HTML stands for HyperText Markup Language.",
+        "subject": "web",
+        "review_status": "new",
+        "created_at": "2026-12-01 09:12:38"
+    }
+]

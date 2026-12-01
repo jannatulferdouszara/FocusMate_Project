@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "user_id": 4,
+        "subject": "web",
+        "exam_date": "2026-12-14",
+        "syllabus": "html,css,js,php",
+        "created_at": "2026-12-01 09:14:19"
+    },
+    {
+        "id": 2,
+        "user_id": 5,
+        "subject": "finance",
+        "exam_date": "2026-12-03",
+        "syllabus": "chapter 3",
+        "created_at": "2026-12-01 13:42:14"
+    }
+]

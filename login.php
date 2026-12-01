@@ -26,6 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $errors[] = 'Email or password is incorrect.';
 
+    } elseif (($found['active'] ?? true) === false) {
+        $errors[] = 'Your account is inactive. Contact the administrator.';
+    } elseif (($found['role'] ?? 'student') === 'teacher' && !($found['approved'] ?? false)) {
+        $errors[] = 'Your teacher account is waiting for Admin approval.';
     } elseif (isset($found['verified']) && !$found['verified']) {
 
         $errors[] = 'Please verify your email before logging in.';
@@ -36,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $_SESSION['user_id'] = $found['id'];
 
-        header('Location: dashboard.php');
+        header('Location: ' . (($found['role'] ?? 'student') === 'admin' ? 'admin/users.php' : (($found['role'] ?? 'student') === 'teacher' ? 'teacher/dashboard.php' : 'dashboard.php')));
         exit;
 
     }

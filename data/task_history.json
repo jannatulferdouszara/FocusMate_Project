@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "task_created",
+        "details": "web",
+        "created_at": "2026-12-01 09:15:07"
+    },
+    {
+        "id": 2,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "timer_started",
+        "details": "",
+        "created_at": "2026-12-01 09:15:18"
+    },
+    {
+        "id": 3,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "timer_stopped",
+        "details": "00:00:12",
+        "created_at": "2026-12-01 09:15:30"
+    },
+    {
+        "id": 4,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "timer_started",
+        "details": "",
+        "created_at": "2026-12-01 09:15:32"
+    },
+    {
+        "id": 5,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "timer_stopped",
+        "details": "00:00:07",
+        "created_at": "2026-12-01 09:15:39"
+    },
+    {
+        "id": 6,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "timer_started",
+        "details": "",
+        "created_at": "2026-12-01 09:15:40"
+    },
+    {
+        "id": 7,
+        "task_id": 1796112907,
+        "user_id": 4,
+        "event": "timer_stopped",
+        "details": "00:00:02",
+        "created_at": "2026-12-01 09:15:42"
+    },
+    {
+        "id": 8,
+        "task_id": 1796128088,
+        "user_id": 5,
+        "event": "task_created",
+        "details": "html basic",
+        "created_at": "2026-12-01 13:28:08"
+    }
+]
